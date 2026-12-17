@@ -794,3 +794,18 @@ body.light-mode .hero { background: linear-gradient(135deg, #e2e8f0 0%, #f8fafc 
     .app-card p { min-height: auto; }
     .apps-info { padding: 25px; }
 }
+/* Mejora 2026-12-17: menú móvil, reseñas dos columnas, opiniones */
+.testimonials-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+.opinion-box{max-width:900px;margin:40px auto 0;background:var(--bg-card);border:1px solid var(--border-color);border-radius:20px;padding:30px}
+.opinion-grid{display:grid;grid-template-columns:1fr 180px;gap:15px;margin:20px 0 15px}
+.opinion-box input,.opinion-box select,.opinion-box textarea{width:100%;padding:14px;border-radius:12px;border:1px solid var(--border-color);background:var(--bg-secondary);color:var(--text-primary);font:inherit}
+.opinion-box textarea{min-height:110px;margin-bottom:15px}
+@media(max-width:768px){
+ .nav-links.mobile-open{display:flex!important;flex-direction:column;position:absolute;top:70px;left:0;right:0;padding:20px;gap:15px;background:rgba(10,14,26,.98);border-bottom:1px solid var(--border-color);z-index:1000}
+ .nav-links.mobile-open a{color:#f8fafc!important}
+ body.light-mode .nav-links.mobile-open{background:rgba(255,255,255,.98)!important;box-shadow:0 15px 35px rgba(15,23,42,.18)}
+ body.light-mode .nav-links.mobile-open a{color:#0f172a!important}
+ body.light-mode .mobile-menu-btn{color:#0f172a}
+ .testimonials-grid{grid-template-columns:1fr}
+ .opinion-grid{grid-template-columns:1fr}
+}

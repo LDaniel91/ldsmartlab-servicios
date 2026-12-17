@@ -514,21 +514,16 @@ function initParticles() {
 
 function toggleMobileMenu() {
     const links = document.querySelector('.nav-links');
-    if (!links) return;
-    if (links.style.display === 'flex') {
-        links.style.display = 'none';
-    } else {
-        links.style.display = 'flex';
-        links.style.flexDirection = 'column';
-        links.style.position = 'absolute';
-        links.style.top = '70px';
-        links.style.left = '0';
-        links.style.right = '0';
-        links.style.background = 'rgba(10,14,26,0.98)';
-        links.style.padding = '20px';
-        links.style.gap = '15px';
-        links.style.borderBottom = '1px solid var(--border-color)';
-    }
+    if (links) links.classList.toggle('mobile-open');
+}
+function handleOpinionSubmit(e){
+    e.preventDefault();
+    const name=document.getElementById('opinionName').value.trim();
+    const rating=document.getElementById('opinionRating').value;
+    const text=document.getElementById('opinionText').value.trim();
+    const msg=`Nueva opinión para LD SmartLab (para revisión antes de publicar)%0A%0ANombre: ${encodeURIComponent(name)}%0AValoración: ${rating}/5%0AOpinión: ${encodeURIComponent(text)}`;
+    window.open(`https://wa.me/5354693190?text=${msg}`,'_blank');
+    showToast('Gracias. Tu opinión se enviará para revisión.');
 }
 
 // ============================================================
